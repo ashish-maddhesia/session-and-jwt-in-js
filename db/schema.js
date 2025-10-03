@@ -1,0 +1,18 @@
+
+import { pgTable, uuid, varchar,timestamp } from "drizzle-orm/pg-core";
+
+export const usertable = pgTable("users", {
+  id: uuid("id").defaultRandom().primaryKey(), 
+  name: varchar("name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull().unique(),
+  password: varchar("password", { length: 255 }).notNull(), 
+  salt: varchar("salt", { length: 255 }).notNull(), 
+});
+
+export const userSession = pgTable("user_session",{
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId :uuid()
+  .references(()=> usertable.id)
+  .notNull(),
+  createdAt: timestamp().defaultNow().notNull(),
+})
